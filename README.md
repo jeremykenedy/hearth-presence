@@ -3,6 +3,8 @@
   <a href="https://github.com/jeremykenedy/hearth-presence#gh-dark-mode-only"><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="art/banner-mobile-still-dark.3a6e12260e87.svg"><source media="(prefers-reduced-motion: reduce)" srcset="art/banner-still-dark.9ccdf3eddea3.svg"><source media="(max-width: 600px)" srcset="art/banner-mobile-dark.c3438e388145.svg"><img src="art/banner-dark.953f0afb64a3.svg#gh-dark-mode-only" alt="Hearth Presence" width="800"></picture></a>
 </p>
 <p align="center">A real burning fireplace with material surrounds, flame grading and gentle protective drift.</p>
+
+<p align="center"><strong><a href="https://github.com/jeremykenedy/fire-tv-toolkit#desktop-app">Install with Fire TV Toolkit</a></strong><br>Download Toolkit for macOS, Windows or Linux, connect your TV and open <a href="https://github.com/jeremykenedy/fire-tv-toolkit/blob/main/docs/DESKTOP.md#install-all-screensavers">Screensavers</a>.</p>
 <p align="center">
   <a href="https://github.com/jeremykenedy/hearth-presence/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/jeremykenedy/hearth-presence/total"></a>
   <a href="https://github.com/jeremykenedy/hearth-presence/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/jeremykenedy/hearth-presence"></a>
