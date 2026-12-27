@@ -1,46 +1,9 @@
-# Host integration contract
+# Integration
 
-| Field | Value |
-|---|---|
-| Toolkit ID | `hearth-presence` |
-| Repository | `jeremykenedy/hearth-presence` |
-| Application package | `com.jeremykenedy.hearthpresence` |
-| Dream component | `com.jeremykenedy.hearthpresence/.HearthDreamService` |
-| Fully qualified service | `com.jeremykenedy.hearthpresence.HearthDreamService` |
-| Settings activity | `com.jeremykenedy.hearthpresence/.SettingsActivity` |
-| Preview activity | `com.jeremykenedy.hearthpresence/.PreviewActivity` |
-| Minimum API | 23 |
-| APK asset | `hearth-presence.apk` |
-| Checksum asset | `hearth-presence.apk.sha256` |
-| Settings schema | `content://com.jeremykenedy.hearthpresence.settings/schema` |
-| Current settings | `content://com.jeremykenedy.hearthpresence.settings/settings` |
-| Preview source | `art/screenshots/physical7-wood-large.png` |
-| Embedded preview | `res/drawable-nodpi/screensaver_preview.jpg` |
+Use the signed 1.2.0/code 8 APK. The package remains com.jeremykenedy.hearthpresence and the certificate remains 91128471b54e0c2cc28cb0400ebb5bd8e2b7f2509ba0b6d5ed0507f59752d5cf. Verify the published APK and checksum before installation.
 
-The release contract is `v1.1.0`. Use this exact physically tested production artifact, not an ephemeral CI review build:
+Read content://com.jeremykenedy.hearthpresence.settings/schema for the supported keys and values. Existing settings remain valid. The new controls extend the schema without changing the provider authority or endpoints. Host apps should use the schema instead of assuming a fixed row count.
 
-| Release field | Value |
-| --- | --- |
-| Version / Android code | `1.1.0` / `7` |
-| APK bytes | `121223466` |
-| APK SHA-256 | `9541eb4fe2f4d7d69ac1f85b38144f5b5926274291ebec796d8150d27e07b781` |
-| Signing certificate SHA-256 | `91128471b54e0c2cc28cb0400ebb5bd8e2b7f2509ba0b6d5ed0507f59752d5cf` |
-| Intended tag | `v1.1.0`, verified remote primary tip at publication |
+Read /settings for current key/value pairs. Update /settings with string key and value columns. Invalid writes are rejected. App updates preserve saved preferences. The app requests no network or runtime permissions and does not change the selected screensaver or system sleep settings.
 
-Source alone does not establish release availability. The standalone installer preserves package identity and the
-production signing certificate for subsequent updates.
-
-Fire TV UI discovers the exported, protected DreamService through the package
-manager and opens the settings activity declared in Dream metadata. A bundled
-thumbnail must use the host's existing normalized-component SHA-256 filename
-helper. Preserve the screenshot's wood footage attribution in NOTICE and
-sources metadata. Native discovery, remote settings launch, dream selection,
-Back/Menu/Home, restoration and actual fire output must be verified on the host.
-
-The settings provider accepts only documented `key` and `value` pairs. Its
-schema includes defaults, choices and whether random is accepted. Modern gas
-flame height changes only the flame region above its fixed burner bed. Version
-1.1 also applies the same stored `flame_size` choices to recorded wood emission,
-keeping the logs fixed. Traditional gas height remains unsupported. The provider
-retains the same eleven keys and choices; no preference migration is required.
-See [configuration](CONFIGURATION.md) and [device verification](VERIFICATION.md).
+See [Configuration](CONFIGURATION.md), [installation](INSTALLATION.md) and [release notes](releases/v1.2.0.md).

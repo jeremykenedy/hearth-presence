@@ -21,7 +21,7 @@ resulting APKs are review artifacts, not update-compatible production releases.
 Host Java tests cover accepted and rejected provider choices, defaults and
 random selection. JaCoCo enforces 100% line and branch coverage of SettingsValues,
 the owned pure logic boundary. Android service, settings widgets, provider,
-media decoder and GL adapter require device validation and are not included
+audio player and GL adapter require device validation and are not included
 in host coverage. The shader is visually verified on Android, not covered by
 host tests. Installer coverage independently enforces 100% lines and branches.
 

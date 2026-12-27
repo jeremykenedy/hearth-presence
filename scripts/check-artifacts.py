@@ -15,7 +15,7 @@ assert service.attrib[ns + 'permission'] == 'android.permission.BIND_DREAM_SERVI
 assert service.attrib[ns + 'name'] == '.HearthDreamService'
 assert not manifest.findall('uses-permission')
 assert 'CC BY-SA 4.0' in (root / 'NOTICE').read_text()
-for asset in ('wood.mp4', 'gas.mp4', 'linear.mp4', 'crackle.m4a'):
+for asset in ('crackle.m4a',):
     assert (root / 'res/raw' / asset).stat().st_size > 10000
 for item in json.loads((root / 'media/manifest.json').read_text()):
     path = root / item['file']

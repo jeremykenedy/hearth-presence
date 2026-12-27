@@ -1,3 +1,11 @@
+Current renderer
+
+This version renders the flames, logs and fuel beds procedurally in OpenGL ES.
+It does not play recorded flame clips. Crackle audio is original synthesized
+sound. Existing source credits below document earlier releases and retained
+artwork. Scenic frame images and the continuous volume renderer are original
+work by Jeremy Kenedy under Apache License 2.0.
+
 Hearth Presence
 Copyright 2026 Jeremy Kenedy
 Application source code is licensed under Apache License 2.0.

@@ -9,7 +9,6 @@ import android.view.View;
 import android.widget.*;
 
 public final class SettingsActivity extends Activity {
-  private Spinner flameHeight;
 
   private String[] labels(String[] values) {
     String[] labels = new String[values.length];
@@ -48,7 +47,8 @@ public final class SettingsActivity extends Activity {
     title.setTextSize(32);
     content.addView(title);
     TextView description = new TextView(this);
-    description.setText("A real fire, your own fireplace. Choose a surround and settle in.");
+    description.setText(
+        "Shape the fire, its walls, fuel bed and surround. Preview your changes with the remote.");
     description.setTextSize(18);
     description.setPadding(0, 8, 0, 20);
     content.addView(description);
@@ -66,10 +66,6 @@ public final class SettingsActivity extends Activity {
       Spinner spinner = new Spinner(this);
       spinner.setMinimumHeight(54);
       spinner.setFocusable(true);
-      if ("flame_size".equals(row[0])) {
-        flameHeight = spinner;
-        spinner.setEnabled(!"gas".equals(prefs.getString("fuel", "wood")));
-      }
       ArrayAdapter<String> adapter =
           new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, labels(values));
       adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -81,8 +77,6 @@ public final class SettingsActivity extends Activity {
           new AdapterView.OnItemSelectedListener() {
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
               prefs.edit().putString(row[0], values[position]).apply();
-              if ("fuel".equals(row[0]) && flameHeight != null)
-                flameHeight.setEnabled(!"gas".equals(values[position]));
             }
 
             public void onNothingSelected(AdapterView<?> parent) {}

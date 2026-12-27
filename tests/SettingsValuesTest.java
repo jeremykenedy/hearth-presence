@@ -26,6 +26,23 @@ public class SettingsValuesTest {
   }
 
   @Test
+  public void frameWidthAndCadenceKeepIndependentChoices() {
+    assertEquals(.64f, SettingsValues.frameWidth("thin"), 0f);
+    assertEquals(1.21f, SettingsValues.frameWidth("wide"), 0f);
+    assertEquals(1.4f, SettingsValues.frameWidth("deep"), 0f);
+    assertEquals(0f, SettingsValues.frameWidth("none"), 0f);
+    assertEquals(1f, SettingsValues.frameWidth("standard"), 0f);
+    assertEquals(1f, SettingsValues.frameWidth(null), 0f);
+    assertEquals(24, SettingsValues.frameRate("24"));
+    assertEquals(60, SettingsValues.frameRate("60"));
+    assertEquals(30, SettingsValues.frameRate("30"));
+    assertEquals(30, SettingsValues.frameRate(null));
+    assertTrue(SettingsValues.isSupported("interior", "herringbone"));
+    assertTrue(SettingsValues.isSupported("surround", "gothic"));
+    assertTrue(SettingsValues.isSupported("fuel", "campfire"));
+  }
+
+  @Test
   public void modernLinearGasCanBeSelectedAndSurvivesResolution() {
     assertTrue(SettingsValues.isSupported("fuel", "linear"));
     assertEquals("linear", SettingsValues.resolve("fuel", "linear", false, new Random(4)));

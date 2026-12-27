@@ -1,67 +1,43 @@
 # Configuration
 
-Open Hearth Presence from the TV launcher. Use the remote to focus a list,
-press Select, choose with Up/Down and confirm. Back returns to the previous screen.
-Settings persist locally. Restart the preview or dream to apply changes.
+Open the app from the TV launcher. Focus a control with the remote, press Select and choose its value. Open the preview to see the result. Back returns to settings. Existing preferences stay on the TV when the app updates.
 
-| Setting | Default | Choices |
-|---|---|---|
-| Surround | Brick | Brick, white plaster, classic timber, slate, marble, frameless, random |
-| Fire type | Wood | Real wood fire, traditional gas footage, modern linear burner composite, random |
-| Flame height | Medium | Small (0.65x), medium (1x), large (1.3x), random; enabled for wood and modern linear gas |
-| Frame width | Standard | Thin, standard, wide, random |
-| Burn speed | Natural | Slow (0.75x), natural (1x), lively (1.25x), random |
-| Flame color | Natural | Natural, amber, blue, violet, random |
-| Room lighting | Warm | Night, warm, bright, random |
-| Drifting ash | Subtle | Off, subtle, lively, random |
-| Crackle sound | Off | Off, quiet, lively, random |
-| Protective camera drift | Gentle | Gentle, off |
-| Randomize each start | False | False, true |
+## Fire and architecture
 
-Frame width changes the material band around the fire and the metal reveal
-thickness. Thin shows a larger firebox; wide gives the surround more space.
-The video retains its aspect ratio. Frameless removes the entire surround and
-fills the screen with moving fire; frame width does not apply in that mode.
-Burn speed uses Android PlaybackParams. Crackle playback follows the same speed
-with pitch fixed at 1.0, avoiding a higher or lower tone. It does not simulate fuel
-flow. Traditional gas footage does not support independent flame resizing.
-Wood flame height separates the recorded moving emission from a temporal-minimum
-backdrop. The log silhouette, surrounding brickwork and lower fire keep their
-original coordinates. Medium uses the original video unchanged. Small and large
-resize only the emission above that fixed silhouette, with a soft transition.
-These two variants are pre-rendered at 1920x1080/30 fps; choosing a height selects
-the corresponding clip. This is flame presentation compositing, not real-time
-extraction or a physical fuel or combustion model.
-The modern linear gas flame-height control changes only the region above the
-fixed burner line. Its stone/glass bed and frame keep their original dimensions.
-It is flame presentation scaling, not a physical gas-valve simulation.
-Blue and violet are artistic grading of actual footage, not physically simulated combustion.
-Ash is a separate sparse animated layer. Crackle is original synthesized audio,
-independent of recorded flame events. Gas footage includes a real safety mesh.
-The modern linear scene uses isolated recorded flame emission over an original
-steel burner and glass bed, encoded 1920x540 and shown in a matching 32:9 opening.
-Its recorded flame source is wood combustion; no photographed logs or mesh
-appear in the composite. Combine it with Slate for a modern fireplace.
-Traditional gas retains the taller recorded firebox and visible safety mesh.
-Color options remap the recorded channels while preserving bright cores and
-soft edges. They do not change the fuel or simulate combustion.
-Drift shifts the complete fireplace slowly. This reduces stationary edges but
-cannot guarantee protection from burn-in; keep TV brightness appropriate.
+The fire runs continuously in a volume shader. Wood logs, glowing embers and modern fuel beds are drawn in the scene. The renderer uses no recorded flame video. The surrounding scene images remain still while the flame volume, sparks, fire lighting and optional camera drift move.
 
-## Credits and licenses
+Choose a firebox interior independently of the mantel. Charcoal is the default. Herringbone and brick have visible mortar joints. Slate, steel and ceramic change the wall surface behind the flames. These choices apply to indoor fireboxes. The outdoor campfire keeps its scenic surroundings.
 
-The final button in settings opens bundled source credits and the full application license. The text remains available offline and can be scrolled with the TV remote. It adds no visual preference or network request.
+Mantel width changes the opening and surrounding architecture. None removes the surround and expands the firebox. The modern wide fireplace has three opening shapes and six material finishes. Flame size changes the flame volume without resizing the logs.
 
-## Host settings contract
+| Control | Default | Choices |
+| --- | --- | --- |
+| Surround | brick | brick, white, classic, slate, marble, frameless, gothic, castle, concrete, random |
+| Fire type | wood | wood, gas, linear, campfire, random |
+| Flame height | medium | small, medium, large, random |
+| Frame width | standard | thin, standard, wide, deep, none, random |
+| Burn speed | natural | slow, natural, lively, random |
+| Flame color | natural | natural, amber, blue, violet, random |
+| Room lighting | warm | night, warm, bright, random |
+| Drifting ash | subtle | off, subtle, lively, random |
+| Crackle sound | off | off, quiet, lively, random |
+| Protective camera drift | gentle | gentle, off |
+| Firebox interior | charcoal | charcoal, herringbone, brick, slate, steel, ceramic, random |
+| Fuel bed | scene | scene, wood, embers, gas, glass, stones, random |
+| Flame turbulence | natural | calm, natural, lively, random |
+| Wood arrangement | stacked | stacked, crossed, single, random |
+| Flame detail | balanced | efficient, balanced, high, random |
+| Frame rate | 30 | 24, 30, 60 |
+| Modern surround finish | limestone | limestone, travertine, concrete, white, oak, graphite, random |
+| Modern firebox shape | ultrawide | ultrawide, cinema, classic, random |
+| Randomize each start | false | false, true |
 
-Read `content://com.jeremykenedy.hearthpresence.settings/schema` for the
-version-one table (`key`, `title`, `type`, `default`, `choices`, `randomAllowed`).
-Read `/settings` for current `key`/`value` rows. Update `/settings` with string
-`key` and `value` columns. Invalid keys and choices are rejected. The exported
-provider intentionally allows installed host apps to edit visual settings;
-it exposes no identity, files or system controls.
+Detail controls how many depth samples build the flames. Efficient uses 12, balanced 18 and high 24. Try balanced at 30 FPS first. A high setting can cost more GPU time. The requested cadence is a limit, and does not establish that every TV can maintain it.
 
-```sh
-adb -s SERIAL shell content query --uri content://com.jeremykenedy.hearthpresence.settings/schema
-adb -s SERIAL shell content update --uri content://com.jeremykenedy.hearthpresence.settings/settings --bind key:s:surround --bind value:s:slate
-```
+## Sound and motion
+
+Crackle stays off unless selected. The sound is synthesized and separate from individual flame events. Camera drift slowly changes the complete view. Rising sparks move independently. Brightness and flame color are artistic controls. Changing them does not simulate a real gas valve, fuel supply or physical combustion.
+
+## Host settings
+
+The app's exported settings provider keeps existing keys valid and adds the controls shown above. Read its schema for exact choice strings. Invalid keys and choices are rejected. The provider exposes visual preferences only.

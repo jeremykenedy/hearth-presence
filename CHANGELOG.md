@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+Continuous volume flames, independent firebox interiors, fuel beds, modern materials and opening shapes. Add None frame width, turbulence, wood layout, sample detail and frame cadence controls. Existing settings remain valid. Recorded flame clips are removed from the package. See [release details](docs/releases/v1.2.0.md).
+
 ## 1.1.0 - 2026-10-26
 
 Wood fire now uses the existing Small, Medium and Large flame-height choices

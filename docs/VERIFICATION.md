@@ -1,3 +1,11 @@
+# Hearth Presence 1.2.0 verification
+
+The signed 1.2.0/code 8 build compiled locally with the existing production certificate. Settings and installer host gates pass with their required 100% line and branch coverage. The shader also compiles in a macOS development renderer, which is separate from the native gate.
+
+On the Google TV API 34 emulator, the signed package opens Settings and Preview. Two native captures show different flame states while Preview remains focused. A separate native capture verifies the campfire scene without a seam in its lake and mountain background. The refreshed [gallery](SCREENSHOTS.md) uses these captures. No physical device, long session, thermal or frame timing claim is made for this version.
+
+## Earlier release evidence
+
 # Verification
 
 ## Final 1.1.0/code 7 physical gate
